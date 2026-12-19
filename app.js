@@ -75,6 +75,9 @@
       stats,
       depth: depth.get(target),
       evos: order.length - 1,
+      // LVL: level the starter itself must reach. DLVL: levels needed on every other form.
+      lvl: levels.get(starter) || 0,
+      dlvl: [...levels].reduce((sum, [form, lv]) => form === starter ? sum : sum + lv, 0),
       totalLevels: [...levels.values()].reduce((a, b) => a + b, 0),
     } : { ok: false, starter, target };
     cache.set(key, result);
@@ -124,7 +127,8 @@
     return `<div class="metrics">
       <div class="metric"><b>${res.evos}</b><span>Digivolutions</span></div>
       <div class="metric"><b>${res.depth}</b><span>Longest chain</span></div>
-      <div class="metric"><b>${res.totalLevels}</b><span>Total levels</span></div>
+      <div class="metric" title="Level your starter (${esc(res.starter)}) must reach"><b>${res.lvl}</b><span>LVL</span></div>
+      <div class="metric" title="Levels needed across all other digivolved forms"><b>${res.dlvl}</b><span>DLVL</span></div>
     </div>`;
   }
 
@@ -287,6 +291,25 @@
     $('[data-find]', detailEl).onclick = () => { showView('finder'); runFinder(name); };
     requestAnimationFrame(drawEdges); // detail panel changes the chart width
     if (scroll) cardEl(name)?.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+    else requestAnimationFrame(() => keepClearOfPanel(cardEl(name)));
+  }
+
+  // The panel docks over the screen (right edge on desktop, bottom on phones);
+  // slide the page so the chosen card isn't hidden under it.
+  const phone = window.matchMedia('(max-width: 700px)');
+  function keepClearOfPanel(card) {
+    if (!card || detailEl.hidden) return;
+    const panel = detailEl.getBoundingClientRect(), box = card.getBoundingClientRect();
+    if (phone.matches) {
+      // The chart swipes sideways in its own strip on phones: bring the card to its middle.
+      const strip = card.closest('.chart-scroll');
+      if (strip) strip.scrollBy({ left: box.left + box.width / 2 - innerWidth / 2, behavior: 'smooth' });
+      const overlap = box.bottom + 16 - panel.top;
+      if (overlap > 0) window.scrollBy({ top: overlap, behavior: 'smooth' });
+    } else {
+      const overlap = box.right + 40 - panel.left;
+      if (overlap > 0) window.scrollBy({ left: overlap, behavior: 'smooth' });
+    }
   }
 
   window.addEventListener('resize', () => requestAnimationFrame(drawEdges));
@@ -340,7 +363,7 @@
 
     const summary = ok.length
       ? `Shortest path to <strong>${esc(target)}</strong>: <strong>${best.map(esc).join(', ')}</strong>
-         (${ok[0].evos} digivolution${ok[0].evos === 1 ? '' : 's'}, ${ok[0].totalLevels} total levels).`
+         (${ok[0].evos} digivolution${ok[0].evos === 1 ? '' : 's'}, LVL ${ok[0].lvl}, DLVL ${ok[0].dlvl}).`
       : `<strong>${esc(target)}</strong> can't be obtained from any starter.`;
 
     resultsEl.innerHTML = `<p class="result-summary">${summary}</p>
@@ -370,6 +393,13 @@
   function setUrl(key, value) {
     history.replaceState(null, '', `?${key}=${encodeURIComponent(value)}`);
   }
+
+  // ---------- Fixed header: keep page content and the docked panel clear of it ----------
+  const header = document.querySelector('.topbar');
+  const setHeaderHeight = () =>
+    document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  setHeaderHeight();
+  if (window.ResizeObserver) new ResizeObserver(setHeaderHeight).observe(header);
 
   // ---------- Init ----------
   const params = new URLSearchParams(location.search);

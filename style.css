@@ -42,7 +42,7 @@ body::after {
 }
 
 /* The basic menu window: blue gradient, light inner frame, dark outer frame */
-.window, .chart-scroll, .detail, .result, .finder-form {
+.window, .detail, .result, .finder-form {
   background: linear-gradient(180deg, var(--win-top), var(--win-bot));
   border: 3px solid var(--win-edge);
   border-radius: 10px;
@@ -97,6 +97,10 @@ body::after {
 
 body { display: flex; flex-direction: column; }
 main { padding: 22px 28px 48px; flex: 1; }
+.app .topbar { position: fixed; top: 0; left: 0; right: 0; }
+body.app { padding-top: var(--header-h, 80px); }
+#view-chart { width: max-content; min-width: 100%; }
+#view-chart .toolbar, #view-chart .hint { position: sticky; left: 28px; width: max-content; max-width: calc(100vw - 56px); }
 a.tab { text-decoration: none; display: inline-block; }
 .view { display: none; }
 .view.active { display: block; }
@@ -121,16 +125,16 @@ a.tab { text-decoration: none; display: inline-block; }
 
 /* ---------- Chart ---------- */
 .chart-layout { display: flex; gap: 20px; align-items: flex-start; }
-.chart-scroll {
-  flex: 1; min-width: 0; overflow: auto; max-height: calc(100vh - 230px);
-  background:
-    linear-gradient(rgba(56, 232, 255, .07) 1px, transparent 1px) 0 0 / 20px 20px,
-    linear-gradient(90deg, rgba(56, 232, 255, .07) 1px, transparent 1px) 0 0 / 20px 20px,
-    linear-gradient(180deg, #0a1a52, #050d30);
+.chart-scroll { flex: none; }
+/* The browser's own scrollbars, in the same Digivice style */
+html::-webkit-scrollbar { width: 14px; height: 14px; }
+html::-webkit-scrollbar-track { background: #050d30; }
+html::-webkit-scrollbar-thumb { background: #3d6fd6; border: 3px solid #050d30; border-radius: 7px; }
+html::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+html::-webkit-scrollbar-corner { background: #050d30; }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: #3d6fd6 #050d30; }
 }
-.chart-scroll::-webkit-scrollbar { width: 14px; height: 14px; }
-.chart-scroll::-webkit-scrollbar-track { background: #050d30; }
-.chart-scroll::-webkit-scrollbar-thumb { background: #3d6fd6; border: 3px solid #050d30; border-radius: 7px; }
 
 .chart { position: relative; display: flex; gap: 60px; padding: 18px 18px 18px 32px; width: max-content; }
 .edges { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
@@ -210,8 +214,8 @@ a.tab { text-decoration: none; display: inline-block; }
 
 /* ---------- Detail panel (Digivice) ---------- */
 .detail {
-  width: 310px; flex-shrink: 0; padding: 16px; position: sticky; top: 96px;
-  max-height: calc(100vh - 230px); overflow: auto;
+  width: 310px; flex-shrink: 0; padding: 16px; z-index: 5;
+  position: sticky; top: calc(var(--header-h, 80px) + 16px); right: 16px;
 }
 .detail .close {
   float: right; cursor: pointer; font: 10px var(--pixel); color: var(--text);
@@ -231,13 +235,15 @@ a.tab { text-decoration: none; display: inline-block; }
 .detail .actions { margin-top: 14px; }
 
 /* ---------- Shared: metrics / plan ---------- */
-.metrics { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+/* Four stats in a row when there's room, otherwise 2x2 */
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 10px 0; }
 .metric {
   background: rgba(0, 0, 0, .35); border: 2px solid rgba(255,255,255,.12); border-radius: 6px;
-  padding: 4px 10px 6px; min-width: 84px;
+  padding: 4px 8px 6px; min-width: 0;
 }
-.detail .metrics { flex-wrap: nowrap; gap: 6px; }
-.detail .metric { flex: 1; min-width: 0; padding: 4px 6px 6px; }
+.metric[title] { cursor: help; }
+.detail .metrics { gap: 6px; }
+.detail .metric { padding: 4px 6px 6px; }
 .detail .metric span { font-size: 15px; white-space: normal; }
 .metric b { display: block; font: 30px/1 var(--term); color: var(--cyan); text-shadow: 0 0 6px rgba(56,232,255,.5); }
 .metric span { font: 17px/1 var(--term); color: var(--muted); text-transform: uppercase; white-space: nowrap; }
@@ -315,3 +321,24 @@ details summary { cursor: pointer; font: 9px var(--pixel); color: var(--cyan); m
 .credits .sprite-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; }
 .credits .sprite-row .sprite { --s: 40px; margin: 0; }
 .credits-title { font: 20px var(--pixel); color: var(--text); text-shadow: 2px 2px 0 #000; margin: 0 0 18px; }
+
+/* ---------- Phones ----------
+   Phones have no scrollbar to share, so the chart swipes sideways in place
+   (keeping the page itself phone-width) and the selected-Digimon panel
+   docks along the bottom of the screen. */
+@media (max-width: 700px) {
+  .topbar { padding: 10px 14px; gap: 8px; }
+  .tab { white-space: nowrap; font-size: 9px; padding-left: 8px; padding-right: 8px; }
+  main { padding: 16px 14px 32px; }
+  #view-chart { width: auto; min-width: 0; }
+  #view-chart .toolbar, #view-chart .hint { position: static; width: auto; max-width: none; }
+  .chart-layout { display: block; }
+  .chart-scroll { overflow-x: auto; margin: 0 -14px; -webkit-overflow-scrolling: touch; }
+  .detail {
+    position: fixed; top: auto; left: 8px; right: 8px; bottom: 8px; width: auto;
+    max-height: 55vh; overflow-y: auto; overscroll-behavior: contain;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, .6);
+  }
+  /* Leave room under the chart so the sheet never hides its last row */
+  body.app:has(.detail:not([hidden])) main { padding-bottom: 58vh; }
+}
