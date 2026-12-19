@@ -1,0 +1,37 @@
+# --- Claude Code: personal, machine-specific settings ---
+# (.claude/launch.json is kept: it lets anyone start the local preview server)
+.claude/settings.local.json
+
+# --- Python (tools/draw_custom_sprites.py) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Operating system clutter ---
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# --- Editors and IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Secrets and local environment (never commit these) ---
+.env
+.env.*
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+*.bak
+
+# --- In case a build tool or package manager is added later ---
+node_modules/
+dist/

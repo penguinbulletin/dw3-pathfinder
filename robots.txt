@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dw3pathfinder.penguinbulletin.com/sitemap.xml

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digimon World 3 Pathfinder – Digivolution Chart &amp; Fastest Path Finder</title>
+  <meta name="description" content="Interactive Digimon World 3 (Digimon World 2003) digivolution chart for all 8 starters. Find the fastest path to any Digimon, from Greymon to Omnimon.">
+  <link rel="canonical" href="https://dw3pathfinder.penguinbulletin.com/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1847">
+
+  <!-- Social previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digimon World 3 Pathfinder">
+  <meta property="og:title" content="Digimon World 3 Pathfinder – Digivolution Chart">
+  <meta property="og:description" content="Every digivolution requirement for all 8 Digimon World 3 starters, plus a finder for the fastest path to any Digimon.">
+  <meta property="og:url" content="https://dw3pathfinder.penguinbulletin.com/">
+  <meta property="og:image" content="https://dw3pathfinder.penguinbulletin.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Digimon World 3 Pathfinder logo with pixel sprites of the starter Digimon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Digimon World 3 Pathfinder – Digivolution Chart">
+  <meta name="twitter:description" content="Every digivolution requirement for all 8 Digimon World 3 starters, plus a finder for the fastest path to any Digimon.">
+  <meta name="twitter:image" content="https://dw3pathfinder.penguinbulletin.com/og-image.png">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Digimon World 3 Pathfinder",
+    "alternateName": "Digimon World 2003 Digivolution Chart",
+    "url": "https://dw3pathfinder.penguinbulletin.com/",
+    "description": "Interactive digivolution chart and fastest-path finder for Digimon World 3 (Digimon World 2003) on PlayStation.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "about": { "@type": "VideoGame", "name": "Digimon World 3", "alternateName": "Digimon World 2003", "gamePlatform": "PlayStation" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="./" aria-label="Digimon World 3 Pathfinder home">
+      <div class="logo-mark" aria-hidden="true"></div>
+      <h1><span class="small">DIGIMON WORLD 3</span> <span class="big">PATHFINDER</span></h1>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab active" data-view="chart" role="tab">Chart</button>
+      <button class="tab" data-view="finder" role="tab">Shortest Path</button>
+      <a class="tab" href="credits.html">Credits</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Chart view -->
+    <section id="view-chart" class="view active" aria-label="Digivolution chart">
+      <div class="toolbar">
+        <div class="starter-picker" id="starterPicker"></div>
+      </div>
+      <p class="hint">Choose your partner. Hover a Digimon to see what it needs; click it to trace the whole path.</p>
+      <div class="chart-layout">
+        <div class="chart-scroll" id="chartScroll">
+          <div class="chart" id="chart">
+            <svg class="edges" id="edges"></svg>
+          </div>
+        </div>
+        <aside class="detail" id="detail" hidden></aside>
+      </div>
+    </section>
+
+    <!-- Shortest path view -->
+    <section id="view-finder" class="view" aria-label="Shortest path finder">
+      <form class="finder-form" id="finderForm" autocomplete="off">
+        <label for="targetInput">Which Digimon do you want?</label>
+        <div class="finder-row">
+          <input id="targetInput" list="digimonList" placeholder="e.g. Omnimon" required>
+          <datalist id="digimonList"></datalist>
+          <select id="sortBy" aria-label="Rank by">
+            <option value="evos">Rank by fewest digivolutions</option>
+            <option value="levels">Rank by fewest total levels</option>
+          </select>
+          <button type="submit">Find</button>
+        </div>
+        <p class="error" id="finderError" hidden></p>
+      </form>
+      <div id="finderResults"></div>
+    </section>
+
+    <noscript>
+      <p class="window noscript">Digimon World 3 Pathfinder needs JavaScript to draw the digivolution chart. Please enable it to use the chart and the path finder.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p>Digimon World 3 Pathfinder is an unofficial fan project and is not affiliated with Bandai Namco or the Digimon franchise.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
