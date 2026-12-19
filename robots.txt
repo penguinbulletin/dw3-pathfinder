@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dw3pathfinder.penguinbulletin.com/sitemap.xml
+Sitemap: https://dw3-pathfinder.penguinbulletin.com/sitemap.xml
